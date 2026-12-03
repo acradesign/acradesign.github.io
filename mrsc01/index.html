@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>ACRA Design Studio — Client Review</title>
     <style>
         :root {
@@ -21,16 +21,19 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
-        body {
+        html, body {
             margin: 0;
+            padding: 0;
             font-family: Georgia, "Times New Roman", serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
         /* Passcode Gate */
@@ -39,7 +42,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 1.25rem;
         }
 
         .gate-box {
@@ -48,20 +51,20 @@
             background: var(--surface);
             border: 2px solid var(--gold);
             border-radius: 10px;
-            padding: 2rem;
+            padding: 1.75rem;
             text-align: center;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
         }
 
         .gate-box h1 {
             margin: 0 0 0.4rem;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             color: var(--gold);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         .gate-box p {
-            margin: 0 0 1.25rem;
+            margin: 0 0 1.2rem;
             font-family: system-ui, sans-serif;
             font-size: 0.9rem;
             color: var(--muted);
@@ -113,55 +116,58 @@
         header {
             background: var(--surface);
             border-bottom: 2px solid var(--gold);
-            padding: 0.85rem 1.25rem;
+            padding: 0.75rem 1rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.35rem 0.75rem;
         }
 
         .brand {
             font-weight: bold;
             color: var(--gold);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .meta {
             font-family: system-ui, sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: var(--muted);
         }
 
-        /* Toolbar: Document Switcher + Zoom & Pan Controls */
+        /* Toolbar: Document Switcher + Zoom, Pan & Fullscreen */
         .viewer-toolbar {
             width: 100%;
-            max-width: 1200px;
-            margin: 1rem auto 0;
-            padding: 0 0.75rem;
+            max-width: 1360px;
+            margin: 0.65rem auto 0;
+            padding: 0 0.65rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
         }
 
         .doc-tabs {
             display: flex;
+            flex: 1 1 auto;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
         .doc-tab {
-            padding: 0.6rem 1rem;
+            flex: 1 1 140px;
+            padding: 0.58rem 0.85rem;
             border-radius: 6px;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--muted);
             font-family: system-ui, sans-serif;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
+            text-align: center;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
 
@@ -180,21 +186,22 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.35rem;
+            justify-content: center;
+            gap: 0.3rem;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 0.3rem 0.45rem;
+            padding: 0.28rem 0.4rem;
             font-family: system-ui, sans-serif;
         }
 
         .tool-btn {
-            padding: 0.4rem 0.7rem;
+            padding: 0.38rem 0.62rem;
             border-radius: 4px;
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease;
@@ -211,10 +218,10 @@
         }
 
         .zoom-readout {
-            min-width: 48px;
+            min-width: 44px;
             text-align: center;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             color: var(--gold);
         }
 
@@ -222,21 +229,63 @@
             position: relative;
             flex: 1;
             width: 100%;
-            max-width: 1200px;
-            margin: 0.75rem auto 1rem;
-            padding: 0 0.75rem 1rem;
+            max-width: 1360px;
+            margin: 0.55rem auto 0.85rem;
+            padding: 0 0.65rem 0.5rem;
             display: flex;
         }
 
         .pdf-container {
             position: relative;
             width: 100%;
-            height: 78vh;
-            min-height: 500px;
-            background: #2b2b2b;
+            height: 76dvh;
+            min-height: 460px;
+            background: #221b17;
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
+        }
+
+        /* Fallback / Expanded Fullscreen Mode */
+        .pdf-container.pseudo-fullscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            width: 100vw;
+            height: 100dvh;
+            min-height: 100dvh;
+            border-radius: 0;
+            border: none;
+        }
+
+        .pdf-container:fullscreen {
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            border: none;
+        }
+
+        .exit-fs-btn {
+            display: none;
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            z-index: 25;
+            padding: 0.55rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--gold);
+            background: rgba(28, 20, 16, 0.92);
+            color: var(--gold);
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .pdf-container.pseudo-fullscreen .exit-fs-btn,
+        .pdf-container:fullscreen .exit-fs-btn {
+            display: inline-block;
         }
 
         /* Zoom & Pan Transform Layer */
@@ -244,7 +293,7 @@
             width: 100%;
             height: 100%;
             transform-origin: center center;
-            transition: transform 0.12s ease-out;
+            transition: transform 0.1s ease-out;
             will-change: transform;
         }
 
@@ -259,8 +308,10 @@
             display: block;
         }
 
-        /* Transparent Drag/Touch Surface when Pan Mode is active */
-        .pan-surface {
+        /* Gesture & Pan Surface:
+           Uses touch-action: none so two-finger pinch and drag panning work smoothly
+           without fighting browser page scroll */
+        .gesture-surface {
             display: none;
             position: absolute;
             inset: 0;
@@ -270,21 +321,21 @@
             background: transparent;
         }
 
-        .pan-surface.active {
+        .gesture-surface.active {
             display: block;
         }
 
-        .pan-surface:active {
+        .gesture-surface:active {
             cursor: grabbing;
         }
 
-        /* Blocks clicks on Google Drive's top-right "Pop-out" icon */
+        /* Blocks clicks on Google Drive's top-right Pop-out button */
         .popout-blocker {
             position: absolute;
             top: 0;
             right: 0;
-            width: 72px;
-            height: 64px;
+            width: 84px;
+            height: 76px;
             z-index: 15;
             background: transparent;
         }
@@ -296,31 +347,32 @@
             z-index: 10;
             pointer-events: none;
             background-repeat: repeat;
-            opacity: 0.26;
+            opacity: 0.25;
         }
 
         /* Footer */
         footer {
             background: var(--surface);
             border-top: 2px solid var(--gold);
-            padding: 1.15rem 1.25rem;
+            padding: 1rem;
             margin-top: auto;
             font-family: system-ui, sans-serif;
         }
 
         .footer-inner {
-            max-width: 1200px;
+            max-width: 1360px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.85rem;
+            gap: 0.75rem;
         }
 
         .footer-brand {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
+            line-height: 1.4;
         }
 
         .footer-brand strong {
@@ -332,8 +384,8 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 1rem;
-            font-size: 0.85rem;
+            gap: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
         }
 
@@ -346,6 +398,13 @@
 
         .footer-contacts a:hover {
             color: var(--gold);
+        }
+
+        @media (max-width: 600px) {
+            .pdf-container {
+                height: 74dvh;
+                min-height: 430px;
+            }
         }
 
         @media print {
@@ -364,7 +423,7 @@
             <h1>Architectural Folio Review</h1>
             <p>Enter your client access code to inspect the draft PDF drawings.</p>
             <input type="password" id="codeInput" placeholder="Access Code" />
-            <button onclick="unlock()">Open Review Folio</button>
+            <button onclick="unlock()">Open</button>
             <div id="error">Invalid access code. Please check your message and try again.</div>
         </div>
     </section>
@@ -376,21 +435,20 @@
             <div class="meta" id="clientMeta">Client Preview • Not for Construction</div>
         </header>
 
-        <!-- Document Switcher & Zoom/Pan Controls -->
+        <!-- Document Switcher & Zoom / Pan / Fullscreen Controls -->
         <div class="viewer-toolbar">
             <nav class="doc-tabs" aria-label="Drawing Sets">
                 <button type="button" class="doc-tab active" id="tab0" onclick="switchDoc(0)"></button>
                 <button type="button" class="doc-tab" id="tab1" onclick="switchDoc(1)"></button>
             </nav>
 
-            <div class="zoom-controls" aria-label="Zoom and Pan Controls">
+            <div class="zoom-controls" aria-label="Zoom, Pan and Fullscreen Controls">
                 <button type="button" class="tool-btn" onclick="adjustZoom(-0.25)" title="Zoom Out">−</button>
                 <span class="zoom-readout" id="zoomReadout">100%</span>
                 <button type="button" class="tool-btn" onclick="adjustZoom(0.25)" title="Zoom In">+</button>
-                <button type="button" class="tool-btn" id="panToggleBtn" onclick="togglePanMode()"
-                    title="Toggle Drag to Pan">Pan: Off</button>
-                <button type="button" class="tool-btn" onclick="resetView()"
-                    title="Reset Zoom and Position">Reset</button>
+                <button type="button" class="tool-btn" id="panToggleBtn" onclick="togglePanMode()" title="Drag or Pinch to Pan & Zoom">Pan: Off</button>
+                <button type="button" class="tool-btn" onclick="resetView()" title="Reset View">Reset</button>
+                <button type="button" class="tool-btn" id="fsBtn" onclick="toggleFullscreen()" title="Full Screen">Full</button>
             </div>
         </div>
 
@@ -399,9 +457,10 @@
                 <div class="pdf-viewport" id="pdfViewport">
                     <iframe id="pdfFrame" allow="autoplay"></iframe>
                 </div>
-                <div class="pan-surface" id="panSurface" title="Drag to pan drawing"></div>
+                <div class="gesture-surface" id="gestureSurface" title="Pinch to zoom, drag to pan"></div>
                 <div class="popout-blocker" title="View Only"></div>
                 <div class="watermark-overlay" id="watermarkLayer"></div>
+                <button type="button" class="exit-fs-btn" onclick="exitFullscreenMode()">Exit Full Screen</button>
             </div>
         </div>
     </main>
@@ -416,8 +475,7 @@
             <div class="footer-contacts">
                 <span>Tel: <a href="tel:+94703263799">+94 70 326 3799</a> / <a href="tel:+94767857016">+94 76 785
                         7016</a></span>
-                <span>Facebook: <a href="https://facebook.com/acradesign.lk" target="_blank"
-                        rel="noopener noreferrer">ACRA
+                <span>Facebook: <a href="https://facebook.com/acradesign.lk" target="_blank" rel="noopener noreferrer">ACRA
                         Design Studio</a></span>
             </div>
         </div>
@@ -432,35 +490,42 @@
         const PDF_DOCS = [
             {
                 title: "01. First Floor Plan",
-                fileId: "1wgSz9ny1RnfpgG9Y8zau2MMhA0OwV1RC"
+                fileId: "1eawSziXO5862GhiIMAEco7rOUyBI9WCS"
             },
             {
                 title: "02. Basement Floor Plan",
-                fileId: "1HDms4Ie_T7BtZKzRFX1PcHU1MQlez000"
+                fileId: "17SYmpxZtOGMoPAmhOvUB32xPPWXFRX8o"
             }
         ];
         // ===========================================
 
         document.getElementById("year").textContent = new Date().getFullYear();
 
-        // Zoom & Pan State
+        // Zoom, Pinch & Pan State
         let scale = 1;
         let panX = 0;
         let panY = 0;
-        let panMode = false;
+        let gestureMode = false;
         let isDragging = false;
         let startX = 0;
         let startY = 0;
+        let lastTapTime = 0;
+
+        // Multi-touch pinch state
+        const activePointers = new Map();
+        let initialPinchDist = 0;
+        let initialPinchScale = 1;
 
         const viewport = document.getElementById("pdfViewport");
         const container = document.getElementById("pdfContainer");
-        const panSurface = document.getElementById("panSurface");
+        const gestureSurface = document.getElementById("gestureSurface");
         const panToggleBtn = document.getElementById("panToggleBtn");
         const zoomReadout = document.getElementById("zoomReadout");
+        const fsBtn = document.getElementById("fsBtn");
 
         function clampPan() {
-            const maxX = (container.clientWidth * (scale - 1)) / 2;
-            const maxY = (container.clientHeight * (scale - 1)) / 2;
+            const maxX = (container.clientWidth * Math.max(0, scale - 1)) * 0.75;
+            const maxY = (container.clientHeight * Math.max(0, scale - 1)) * 0.75;
             panX = Math.max(-maxX, Math.min(maxX, panX));
             panY = Math.max(-maxY, Math.min(maxY, panY));
         }
@@ -471,65 +536,163 @@
             zoomReadout.textContent = `${Math.round(scale * 100)}%`;
         }
 
+        function setGestureMode(enabled) {
+            gestureMode = enabled;
+            gestureSurface.classList.toggle("active", gestureMode);
+            panToggleBtn.classList.toggle("active", gestureMode);
+            panToggleBtn.textContent = gestureMode ? "Pan: On" : "Pan: Off";
+        }
+
+        function togglePanMode() {
+            setGestureMode(!gestureMode);
+        }
+
         function adjustZoom(delta) {
-            const next = Math.max(1, Math.min(2.5, +(scale + delta).toFixed(2)));
+            const next = Math.max(1, Math.min(4, +(scale + delta).toFixed(2)));
             scale = next;
             if (scale === 1) {
                 panX = 0;
                 panY = 0;
-                setPanMode(false);
-            } else if (delta > 0 && !panMode) {
-                setPanMode(true);
+                setGestureMode(false);
+            } else if (!gestureMode) {
+                setGestureMode(true);
             }
             applyTransform();
-        }
-
-        function setPanMode(enabled) {
-            panMode = enabled;
-            panSurface.classList.toggle("active", panMode);
-            panToggleBtn.classList.toggle("active", panMode);
-            panToggleBtn.textContent = panMode ? "Pan: On" : "Pan: Off";
-        }
-
-        function togglePanMode() {
-            setPanMode(!panMode);
         }
 
         function resetView() {
             scale = 1;
             panX = 0;
             panY = 0;
-            setPanMode(false);
+            setGestureMode(false);
             applyTransform();
         }
 
-        // Pointer drag handlers for panning (mouse & touch)
-        panSurface.addEventListener("pointerdown", (e) => {
-            isDragging = true;
-            startX = e.clientX - panX;
-            startY = e.clientY - panY;
-            viewport.classList.add("dragging");
-            panSurface.setPointerCapture(e.pointerId);
+        function getTouchDistance(p1, p2) {
+            return Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        }
+
+        // Pointer + Pinch-to-Zoom handlers
+        gestureSurface.addEventListener("pointerdown", (e) => {
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            gestureSurface.setPointerCapture(e.pointerId);
+
+            // Double-tap / double-click quick zoom toggle
+            const now = Date.now();
+            if (activePointers.size === 1 && now - lastTapTime < 280) {
+                if (scale > 1) {
+                    resetView();
+                } else {
+                    scale = 2;
+                    applyTransform();
+                }
+                lastTapTime = 0;
+                return;
+            }
+            if (activePointers.size === 1) {
+                lastTapTime = now;
+            }
+
+            if (activePointers.size === 2) {
+                const pts = Array.from(activePointers.values());
+                initialPinchDist = getTouchDistance(pts[0], pts[1]);
+                initialPinchScale = scale;
+                isDragging = false;
+            } else if (activePointers.size === 1) {
+                isDragging = true;
+                startX = e.clientX - panX;
+                startY = e.clientY - panY;
+                viewport.classList.add("dragging");
+            }
         });
 
-        panSurface.addEventListener("pointermove", (e) => {
-            if (!isDragging) return;
-            panX = e.clientX - startX;
-            panY = e.clientY - startY;
-            applyTransform();
+        gestureSurface.addEventListener("pointermove", (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size === 2 && initialPinchDist > 0) {
+                const pts = Array.from(activePointers.values());
+                const currentDist = getTouchDistance(pts[0], pts[1]);
+                const ratio = currentDist / initialPinchDist;
+                scale = Math.max(1, Math.min(4, +(initialPinchScale * ratio).toFixed(2)));
+                if (scale === 1) {
+                    panX = 0;
+                    panY = 0;
+                }
+                applyTransform();
+            } else if (activePointers.size === 1 && isDragging) {
+                panX = e.clientX - startX;
+                panY = e.clientY - startY;
+                applyTransform();
+            }
         });
 
-        function endDrag(e) {
-            if (!isDragging) return;
-            isDragging = false;
-            viewport.classList.remove("dragging");
-            if (e && e.pointerId !== undefined) {
-                panSurface.releasePointerCapture(e.pointerId);
+        function handlePointerEnd(e) {
+            activePointers.delete(e.pointerId);
+            if (gestureSurface.hasPointerCapture(e.pointerId)) {
+                gestureSurface.releasePointerCapture(e.pointerId);
+            }
+            if (activePointers.size < 2) {
+                initialPinchDist = 0;
+            }
+            if (activePointers.size === 0) {
+                isDragging = false;
+                viewport.classList.remove("dragging");
             }
         }
 
-        panSurface.addEventListener("pointerup", endDrag);
-        panSurface.addEventListener("pointercancel", endDrag);
+        gestureSurface.addEventListener("pointerup", handlePointerEnd);
+        gestureSurface.addEventListener("pointercancel", handlePointerEnd);
+
+        // Fullscreen support with mobile fallback
+        function isFullscreenActive() {
+            return Boolean(document.fullscreenElement) || container.classList.contains("pseudo-fullscreen");
+        }
+
+        function updateFullscreenButton() {
+            const active = isFullscreenActive();
+            fsBtn.classList.toggle("active", active);
+            fsBtn.textContent = active ? "Exit" : "Full";
+            clampPan();
+            applyTransform();
+        }
+
+        async function toggleFullscreen() {
+            if (isFullscreenActive()) {
+                exitFullscreenMode();
+                return;
+            }
+
+            try {
+                if (container.requestFullscreen) {
+                    await container.requestFullscreen();
+                } else {
+                    container.classList.add("pseudo-fullscreen");
+                }
+            } catch (err) {
+                container.classList.add("pseudo-fullscreen");
+            }
+            updateFullscreenButton();
+        }
+
+        async function exitFullscreenMode() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    await document.exitFullscreen();
+                }
+            } catch (err) {
+                // Ignore if native fullscreen wasn't active
+            }
+            container.classList.remove("pseudo-fullscreen");
+            updateFullscreenButton();
+        }
+
+        document.addEventListener("fullscreenchange", () => {
+            if (!document.fullscreenElement) {
+                container.classList.remove("pseudo-fullscreen");
+            }
+            updateFullscreenButton();
+        });
 
         function switchDoc(index) {
             const doc = PDF_DOCS[index];
@@ -566,14 +729,14 @@
             // Generate diagonal watermark SVG
             const stamp = `DRAFT - NOT FOR CONSTRUCTION • ${CLIENT_NAME.toUpperCase()} • ${today}`;
             const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="460" height="260">
+        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="220">
           <text x="50%" y="50%"
                 fill="#b91c1c"
                 font-family="sans-serif"
-                font-size="14"
+                font-size="13"
                 font-weight="bold"
                 text-anchor="middle"
-                transform="rotate(-25 230 130)">
+                transform="rotate(-24 210 110)">
             ${stamp}
           </text>
         </svg>
