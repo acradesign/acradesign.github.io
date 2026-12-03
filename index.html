@@ -1,119 +1,592 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Name — Architecture</title>
-<meta name="description" content="Architecture and design portfolio.">
-<meta name="theme-color" content="#5e1a17">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACRA Design Studio — Client Review</title>
+    <style>
+        :root {
+            --bg: #1c1410;
+            --surface: #281d17;
+            --card: #33251d;
+            --gold: #d4a359;
+            --crimson: #8c2d23;
+            --text: #f5efe6;
+            --muted: #c7b8a3;
+            --border: #4a372b;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Passcode Gate */
+        #gate {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .gate-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .gate-box h1 {
+            margin: 0 0 0.4rem;
+            font-size: 1.35rem;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .gate-box p {
+            margin: 0 0 1.25rem;
+            font-family: system-ui, sans-serif;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .gate-box input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 0.85rem;
+            text-align: center;
+        }
+
+        .gate-box button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            background: var(--crimson);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .gate-box button:hover {
+            background: #a3362a;
+        }
+
+        #error {
+            display: none;
+            margin-top: 0.75rem;
+            color: #f87171;
+            font-family: system-ui, sans-serif;
+            font-size: 0.85rem;
+        }
+
+        /* Viewer Layout */
+        #viewer {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 2px solid var(--gold);
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand {
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 1.05rem;
+        }
+
+        .meta {
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* Toolbar: Document Switcher + Zoom & Pan Controls */
+        .viewer-toolbar {
+            width: 100%;
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            padding: 0 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .doc-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .doc-tab {
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-family: system-ui, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .doc-tab:hover {
+            border-color: var(--gold);
+            color: var(--text);
+        }
+
+        .doc-tab.active {
+            background: var(--crimson);
+            border-color: var(--gold);
+            color: var(--text);
+        }
+
+        .zoom-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.3rem 0.45rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        .tool-btn {
+            padding: 0.4rem 0.7rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .tool-btn.active {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold);
+        }
+
+        .zoom-readout {
+            min-width: 48px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .frame-stage {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0.75rem auto 1rem;
+            padding: 0 0.75rem 1rem;
+            display: flex;
+        }
+
+        .pdf-container {
+            position: relative;
+            width: 100%;
+            height: 78vh;
+            min-height: 500px;
+            background: #2b2b2b;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Zoom & Pan Transform Layer */
+        .pdf-viewport {
+            width: 100%;
+            height: 100%;
+            transform-origin: center center;
+            transition: transform 0.12s ease-out;
+            will-change: transform;
+        }
+
+        .pdf-viewport.dragging {
+            transition: none;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* Transparent Drag/Touch Surface when Pan Mode is active */
+        .pan-surface {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 12;
+            cursor: grab;
+            touch-action: none;
+            background: transparent;
+        }
+
+        .pan-surface.active {
+            display: block;
+        }
+
+        .pan-surface:active {
+            cursor: grabbing;
+        }
+
+        /* Blocks clicks on Google Drive's top-right "Pop-out" icon */
+        .popout-blocker {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 72px;
+            height: 64px;
+            z-index: 15;
+            background: transparent;
+        }
+
+        /* Diagonal Watermark Overlay */
+        .watermark-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            background-repeat: repeat;
+            opacity: 0.26;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 2px solid var(--gold);
+            padding: 1.15rem 1.25rem;
+            margin-top: auto;
+            font-family: system-ui, sans-serif;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .footer-brand {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .footer-brand strong {
+            color: var(--gold);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .footer-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .footer-contacts a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--gold);
+            padding-bottom: 1px;
+        }
+
+        .footer-contacts a:hover {
+            color: var(--gold);
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
-<body>
-<a class="skip" href="#projects">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 
-<header class="hdr">
-  <a class="logo" href="#home" aria-label="Home">
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 26h24M6 26v-3h18v3M7 23a8 8 0 0 1 16 0M15 15v-4M15 11l-1.5-4h3z"/></svg>
-    <span data-bind="name"></span>
-  </a>
-  <nav class="nav" id="nav" aria-label="Primary">
-    <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
-</header>
+<body oncontextmenu="return false;">
 
-<main>
-  <section id="home" class="hero" aria-roledescription="carousel" aria-label="Featured projects">
-    <!-- Parallax heritage landscape: sun-mandala, hills, Sigiriya-style rock, dagoba, palms -->
-    <div class="land" aria-hidden="true">
-      <div class="layer sun mandala" data-mandala data-speed=".55" data-spin=".05"></div>
-      <div class="layer hills" data-speed=".42"><svg viewBox="0 0 1440 160"><path d="M0 160V95Q180 40 360 85T720 65T1080 90T1440 45V160Z" fill="#dc9a5e"/></svg></div>
-      <div class="layer rock" data-speed=".3"><svg viewBox="0 0 1440 140"><path d="M150 140L195 38Q210 14 280 10L470 8Q520 14 535 48L590 140Z" fill="#a04a2a"/><path d="M280 10q30-16 62-3 30-14 68 2z" fill="#6b2f1a"/></svg></div>
-      <div class="layer dagoba" data-speed=".2"><svg viewBox="0 0 1440 140" fill="#5e1a17"><rect x="1015" y="118" width="160" height="22"/><path d="M1030 118a65 65 0 0 1 130 0z"/><rect x="1085" y="40" width="20" height="13"/><path d="M1095 4l7 36h-14z"/></svg></div>
-      <div class="ground"></div>
-    </div>
-    <p class="hero__kicker"><span lang="si">උරුමය</span> · Rooted in heritage</p>
-    <div class="hero__stage" aria-live="polite"></div>
-    <div class="hero__ui">
-      <a class="pill" href="#projects">All projects</a>
-      <div class="hero__arrows">
-        <button class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
-        <button class="arrow" data-dir="1" aria-label="Next project">›</button>
-      </div>
-      <div class="hero__side"><div class="hero__count"><span>01</span><small>/01</small></div><div class="hero__social"></div></div>
-    </div>
-    <div class="hero__bar"><i></i></div>
-  </section>
-  <div class="band" aria-hidden="true"></div>
+    <!-- Access Gate -->
+    <section id="gate">
+        <div class="gate-box">
+            <h1>Architectural Folio Review</h1>
+            <p>Enter your client access code to inspect the draft PDF drawings.</p>
+            <input type="password" id="codeInput" placeholder="Access Code" />
+            <button onclick="unlock()">Open Review Folio</button>
+            <div id="error">Invalid access code. Please check your message and try again.</div>
+        </div>
+    </section>
 
-  <section id="projects" class="sec"><div class="wrap">
-    <header class="sec__head" data-stagger>
-      <div class="orn"><div class="mandala" data-mandala></div></div>
-      <h2 class="sec__title">Selected <em>Works</em></h2>
-      <p class="sub"><span lang="si">තෝරාගත් නිර්මාණ</span> — a living portfolio</p>
-      <div class="filters" role="group" aria-label="Filter projects"></div>
-    </header>
-    <div class="grid" id="grid"></div>
-  </div></section>
+    <!-- PDF Viewer -->
+    <main id="viewer">
+        <header>
+            <div class="brand" id="projectTitle">Residence Concept — Draft Set</div>
+            <div class="meta" id="clientMeta">Client Preview • Not for Construction</div>
+        </header>
 
-  <section id="about" class="sec sec--sand"><div class="wrap about">
-    <figure class="about__fig" data-reveal="left"></figure>
-    <div class="about__txt" data-stagger>
-      <p class="eyebrow"><span lang="si">අප ගැන</span> · About the studio</p>
-      <h2 class="sec__title" id="aboutHead"></h2>
-      <div class="about__p" id="aboutText"></div>
-      <dl class="stats" id="stats"></dl>
-    </div>
-  </div></section>
+        <!-- Document Switcher & Zoom/Pan Controls -->
+        <div class="viewer-toolbar">
+            <nav class="doc-tabs" aria-label="Drawing Sets">
+                <button type="button" class="doc-tab active" id="tab0" onclick="switchDoc(0)"></button>
+                <button type="button" class="doc-tab" id="tab1" onclick="switchDoc(1)"></button>
+            </nav>
 
-  <section id="services" class="sec sec--maroon">
-    <div class="mandala bgm" data-mandala data-spin=".03" aria-hidden="true"></div>
-    <div class="wrap">
-      <header class="sec__head" data-stagger>
-        <div class="orn"><div class="mandala" data-mandala></div></div>
-        <h2 class="sec__title">Our <em>Services</em></h2>
-        <p class="sub"><span lang="si">සේවා</span> — from first sketch to the final stone</p>
-      </header>
-      <ul class="services" id="serviceList" data-stagger></ul>
-    </div>
-  </section>
+            <div class="zoom-controls" aria-label="Zoom and Pan Controls">
+                <button type="button" class="tool-btn" onclick="adjustZoom(-0.25)" title="Zoom Out">−</button>
+                <span class="zoom-readout" id="zoomReadout">100%</span>
+                <button type="button" class="tool-btn" onclick="adjustZoom(0.25)" title="Zoom In">+</button>
+                <button type="button" class="tool-btn" id="panToggleBtn" onclick="togglePanMode()"
+                    title="Toggle Drag to Pan">Pan: Off</button>
+                <button type="button" class="tool-btn" onclick="resetView()"
+                    title="Reset Zoom and Position">Reset</button>
+            </div>
+        </div>
 
-  <section id="contact" class="sec"><div class="wrap contact">
-    <div class="contact__info" data-stagger>
-      <p class="eyebrow"><span lang="si">අප අමතන්න</span> · Contact</p>
-      <h2 class="sec__title" id="contactHead"></h2>
-      <address id="contactInfo"></address>
-    </div>
-    <form class="contact__form" id="form" name="contact" method="post" data-netlify="true" data-reveal="right">
-      <input type="hidden" name="form-name" value="contact">
-      <h3 class="eyebrow">Start a project</h3>
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Message<textarea name="message" rows="4" required></textarea></label>
-      <button class="send" type="submit">Send message</button>
-    </form>
-  </div></section>
-</main>
+        <div class="frame-stage">
+            <div class="pdf-container" id="pdfContainer">
+                <div class="pdf-viewport" id="pdfViewport">
+                    <iframe id="pdfFrame" allow="autoplay"></iframe>
+                </div>
+                <div class="pan-surface" id="panSurface" title="Drag to pan drawing"></div>
+                <div class="popout-blocker" title="View Only"></div>
+                <div class="watermark-overlay" id="watermarkLayer"></div>
+            </div>
+        </div>
+    </main>
 
-<div class="band" aria-hidden="true"></div>
-<footer class="ftr">
-  <svg width="44" height="44" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 26h24M6 26v-3h18v3M7 23a8 8 0 0 1 16 0M15 15v-4M15 11l-1.5-4h3z"/></svg>
-  <span id="copy"></span><a href="#home">Back to top ↑</a>
-</footer>
+    <!-- Brand Copyright & Contact Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>ACRA Design Studio</strong> &copy; <span id="year">2026</span>. All Rights Reserved. Draft
+                drawings are strictly for client review.
+            </div>
+            <div class="footer-contacts">
+                <span>Tel: <a href="tel:+94703263799">+94 70 326 3799</a> / <a href="tel:+94767857016">+94 76 785
+                        7016</a></span>
+                <span>Facebook: <a href="https://facebook.com/acradesign.lk" target="_blank"
+                        rel="noopener noreferrer">ACRA
+                        Design Studio</a></span>
+            </div>
+        </div>
+    </footer>
 
-<div class="detail" id="detail" inert aria-modal="true" role="dialog" aria-label="Project details"></div>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lb__x" aria-label="Close">×</button>
-  <button class="lb__n lb__n--p" aria-label="Previous">‹</button>
-  <img alt=""><button class="lb__n lb__n--n" aria-label="Next">›</button>
-  <p class="lb__cap"></p>
-</div>
-<script src="data.js"></script>
-<script src="script.js"></script>
+    <script>
+        // === EDIT THESE SETTINGS FOR EACH CLIENT ===
+        const ACCESS_CODE = "kandy0235";
+        const PROJECT_NAME = "Residence Concept — Rev 01";
+        const CLIENT_NAME = "Mr. Sumedha Chamara";
+
+        const PDF_DOCS = [
+            {
+                title: "01. First Floor Plan",
+                fileId: "1wgSz9ny1RnfpgG9Y8zau2MMhA0OwV1RC"
+            },
+            {
+                title: "02. Basement Floor Plan",
+                fileId: "1HDms4Ie_T7BtZKzRFX1PcHU1MQlez000"
+            }
+        ];
+        // ===========================================
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Zoom & Pan State
+        let scale = 1;
+        let panX = 0;
+        let panY = 0;
+        let panMode = false;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        const viewport = document.getElementById("pdfViewport");
+        const container = document.getElementById("pdfContainer");
+        const panSurface = document.getElementById("panSurface");
+        const panToggleBtn = document.getElementById("panToggleBtn");
+        const zoomReadout = document.getElementById("zoomReadout");
+
+        function clampPan() {
+            const maxX = (container.clientWidth * (scale - 1)) / 2;
+            const maxY = (container.clientHeight * (scale - 1)) / 2;
+            panX = Math.max(-maxX, Math.min(maxX, panX));
+            panY = Math.max(-maxY, Math.min(maxY, panY));
+        }
+
+        function applyTransform() {
+            clampPan();
+            viewport.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            zoomReadout.textContent = `${Math.round(scale * 100)}%`;
+        }
+
+        function adjustZoom(delta) {
+            const next = Math.max(1, Math.min(2.5, +(scale + delta).toFixed(2)));
+            scale = next;
+            if (scale === 1) {
+                panX = 0;
+                panY = 0;
+                setPanMode(false);
+            } else if (delta > 0 && !panMode) {
+                setPanMode(true);
+            }
+            applyTransform();
+        }
+
+        function setPanMode(enabled) {
+            panMode = enabled;
+            panSurface.classList.toggle("active", panMode);
+            panToggleBtn.classList.toggle("active", panMode);
+            panToggleBtn.textContent = panMode ? "Pan: On" : "Pan: Off";
+        }
+
+        function togglePanMode() {
+            setPanMode(!panMode);
+        }
+
+        function resetView() {
+            scale = 1;
+            panX = 0;
+            panY = 0;
+            setPanMode(false);
+            applyTransform();
+        }
+
+        // Pointer drag handlers for panning (mouse & touch)
+        panSurface.addEventListener("pointerdown", (e) => {
+            isDragging = true;
+            startX = e.clientX - panX;
+            startY = e.clientY - panY;
+            viewport.classList.add("dragging");
+            panSurface.setPointerCapture(e.pointerId);
+        });
+
+        panSurface.addEventListener("pointermove", (e) => {
+            if (!isDragging) return;
+            panX = e.clientX - startX;
+            panY = e.clientY - startY;
+            applyTransform();
+        });
+
+        function endDrag(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            viewport.classList.remove("dragging");
+            if (e && e.pointerId !== undefined) {
+                panSurface.releasePointerCapture(e.pointerId);
+            }
+        }
+
+        panSurface.addEventListener("pointerup", endDrag);
+        panSurface.addEventListener("pointercancel", endDrag);
+
+        function switchDoc(index) {
+            const doc = PDF_DOCS[index];
+            if (!doc) return;
+
+            resetView();
+            document.getElementById("pdfFrame").src =
+                `https://drive.google.com/file/d/${doc.fileId}/preview`;
+
+            document.getElementById("tab0").classList.toggle("active", index === 0);
+            document.getElementById("tab1").classList.toggle("active", index === 1);
+        }
+
+        function unlock() {
+            const entered = document.getElementById("codeInput").value.trim();
+            if (entered !== ACCESS_CODE) {
+                document.getElementById("error").style.display = "block";
+                return;
+            }
+
+            document.getElementById("gate").style.display = "none";
+            document.getElementById("viewer").style.display = "flex";
+            document.getElementById("projectTitle").textContent = PROJECT_NAME;
+
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("clientMeta").textContent =
+                `Client: ${CLIENT_NAME} • ${today} • Draft Only`;
+
+            // Set tab labels and load first PDF
+            document.getElementById("tab0").textContent = PDF_DOCS[0].title;
+            document.getElementById("tab1").textContent = PDF_DOCS[1].title;
+            switchDoc(0);
+
+            // Generate diagonal watermark SVG
+            const stamp = `DRAFT - NOT FOR CONSTRUCTION • ${CLIENT_NAME.toUpperCase()} • ${today}`;
+            const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="460" height="260">
+          <text x="50%" y="50%"
+                fill="#b91c1c"
+                font-family="sans-serif"
+                font-size="14"
+                font-weight="bold"
+                text-anchor="middle"
+                transform="rotate(-25 230 130)">
+            ${stamp}
+          </text>
+        </svg>
+      `;
+
+            document.getElementById("watermarkLayer").style.backgroundImage =
+                `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+        }
+
+        document.getElementById("codeInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") unlock();
+        });
+    </script>
 </body>
+
 </html>
