@@ -482,7 +482,7 @@
 
     <script>
         // === EDIT THESE SETTINGS FOR EACH CLIENT ===
-        const ACCESS_CODE = "kandy0235","KANDY0235","Kandy0235";
+        const ACCESS_CODES = ["kandy0235", "KANDY0235", "Kandy0235"];
         const PROJECT_NAME = "Residence Concept";
         const CLIENT_NAME = "Mr. Sumedha Chamara";
 
@@ -707,11 +707,12 @@
 
         function unlock() {
             const entered = document.getElementById("codeInput").value.trim();
-            if (entered !== ACCESS_CODE) {
-                document.getElementById("error").style.display = "block";
-                return;
-            }
+            if (!ACCESS_CODES.includes(entered)) {
+            document.getElementById("error").style.display = "block";
+            return;
+        }
 
+            document.getElementById("error").style.display = "none";
             document.getElementById("gate").style.display = "none";
             document.getElementById("viewer").style.display = "flex";
             document.getElementById("projectTitle").textContent = PROJECT_NAME;
