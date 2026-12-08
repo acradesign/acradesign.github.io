@@ -309,9 +309,7 @@
             display: block;
         }
 
-        /* Gesture & Pan Surface:
-           Uses touch-action: none so two-finger pinch and drag panning work smoothly
-           without fighting browser page scroll */
+        /* Gesture & Pan Surface */
         .gesture-surface {
             display: none;
             position: absolute;
@@ -484,7 +482,7 @@
 
     <script>
         // === EDIT THESE SETTINGS FOR EACH CLIENT ===
-        const ACCESS_CODE = "kandy0235";
+        const ACCESS_CODE = "kandy0235","KANDY0235","Kandy0235";
         const PROJECT_NAME = "Residence Concept";
         const CLIENT_NAME = "Mr. Sumedha Chamara";
 
@@ -728,16 +726,17 @@
             switchDoc(0);
 
             // Generate diagonal watermark SVG
-            const stamp = `DRAFT - NOT FOR CONSTRUCTION • ${CLIENT_NAME.toUpperCase()} • ${today}`;
+            const stamp = "DRAFT - NOT FOR CONSTRUCTION";
             const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="220">
-          <text x="50%" y="50%"
+        <svg xmlns="http://www.w3.org/2000/svg" width="360" height="200">
+          <text x="180" y="100"
                 fill="#b91c1c"
                 font-family="sans-serif"
-                font-size="13"
+                font-size="14"
                 font-weight="bold"
                 text-anchor="middle"
-                transform="rotate(-24 210 110)">
+                dominant-baseline="middle"
+                transform="rotate(-24 180 100)">
             ${stamp}
           </text>
         </svg>
